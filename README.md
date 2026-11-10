@@ -1,8 +1,7 @@
 # prs-analysis
 
 Analysis scripts for the polygenic risk score (PRS) results produced by the pipeline
-[prs-mendel-nf](https://github.com/AnaRosenthal/prs-mendel-nf). They were written for a master's thesis
-(bioinformatics) and cover what happens after the pipeline: the distribution of the PRS, the comparison
+[prs-mendel-nf](https://github.com/AnaRosenthal/prs-mendel-nf). They were written for a master's thesis in bioinformatics and cover what happens after the pipeline: the distribution of the PRS, the comparison
 between groups and some checks of the pipeline runs.
 
 The genotype data and the results of the real cohorts are confidential (genetic and health data) and are
@@ -11,14 +10,15 @@ per sample, so the `output/` folders are ignored by git and the figures are not 
 
 ## Contents
 
-    environment.yml          conda environment (Python 3.12 and pinned library versions)
+    environment.yml             conda environment (Python 3.12 and pinned library versions)
     depression_cohort/
-        prs_analysis.py      depression group vs controls: statistics and figures
+        prs_analysis.py         depression group vs controls: statistics and figures
     workforce_cohort/
-        prs_normality.py     distribution of the PRS in a population sample without selection
+        prs_normality.py        distribution of the PRS in a population sample without selection
     pipeline_checks/
-        compare_runs.py      checks that two runs of the pipeline give the same PRS
-        resources_summary.py memory and time per process type from a Nextflow trace
+        compare_runs.py         checks that two runs of the pipeline give the same PRS
+        genotype_composition.sh genotype composition of genotyped and imputed variants (SNPs)
+        resources_summary.py    memory and time per process type from a Nextflow trace
 
 ## Environment
 
@@ -39,8 +39,9 @@ of each pipeline run.
 
 - `RESULTS_DIR`: folder with one sub-folder per pipeline run. The script expects these runs:
   `depression-cohort_PGS003333_r2-0.3` (primary analysis, fixed before looking at the groups),
-  `depression-cohort_PGS003333_r2-0.8`, `depression-cohort_PGS002759_r2-0.3` and
-  `depression-cohort_PGS002759_r2-0.8` (sensitivity analyses).
+  `depression-cohort_PGS003333_r2-0.8` (sensitivity analysis). The script also reads the runs
+  `depression-cohort_PGS002759_r2-0.3` and `depression-cohort_PGS002759_r2-0.8`, which were preliminary
+  and are not used in the thesis.
 - `CASE_CONTROL_FILE`: CSV file with two columns, `controls` and `depression`, with one sample ID per row
   (the columns can have different lengths).
 
@@ -78,3 +79,7 @@ and the same statistics without the highest value.
   figures are the ones to use. Only aggregated values are printed. Requires `bcftools`.
 - The results folders of the workforce cohort still use the prefix `normal-cohort`, the name used when the
   analyses were run; they were not renamed.
+
+## Licence
+
+MIT licence, see the file `LICENSE`.
