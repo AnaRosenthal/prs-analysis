@@ -14,7 +14,7 @@ per sample, so the `output/` folders are ignored by git and the figures are not 
     environment.yml          conda environment (Python 3.12 and pinned library versions)
     depression_cohort/
         prs_analysis.py      depression group vs controls: statistics and figures
-    normal_cohort/
+    workforce_cohort/
         prs_normality.py     distribution of the PRS in a population sample without selection
     pipeline_checks/
         compare_runs.py      checks that two runs of the pipeline give the same PRS
@@ -49,9 +49,9 @@ The PRS is converted to a z-score within the cohort. The script reports the diff
 analysis, a permutation p-value. The figures show the individual samples with the group mean and
 standard deviation, and the ROC curves.
 
-### normal_cohort/prs_normality.py
+### workforce_cohort/prs_normality.py
 
-    python3 normal_cohort/prs_normality.py RUN_FOLDER SCORE_ID
+    python3 workforce_cohort/prs_normality.py RUN_FOLDER SCORE_ID
 
 - `RUN_FOLDER`: results folder of one pipeline run on the population sample (for example
   `results/normal-cohort_PGS003333_r2-0.3`).
@@ -65,8 +65,16 @@ and the same statistics without the highest value.
 
     python3 pipeline_checks/compare_runs.py RUN_A RUN_B SAMPLESET
     python3 pipeline_checks/resources_summary.py TRACE_FILE
+    bash pipeline_checks/genotype_composition.sh IMPUTED_FILTERED_VCF
 
 - `compare_runs.py` compares the PRS of two runs on the same data (`RUN_A` and `RUN_B` are their results
   folders, `SAMPLESET` is the cohort name of the samplesheet). Two clean runs must give identical scores.
 - `resources_summary.py` summarises a Nextflow trace file: number of tasks, maximum memory and time per
   process type. It also works with the trace of the child pgsc_calc pipeline.
+- `genotype_composition.sh` compares the genotype composition of genotyped and imputed variants in the
+  imputed and filtered VCF file of a results folder (`IMPUTED_FILTERED_VCF`). It reports counts and percentages
+  for all variants and for SNPs only, plus the mean imputation R2 of the imputed variants. With indels
+  included, `bcftools stats` counted fewer genotypes than records multiplied by samples, so the SNP-only
+  figures are the ones to use. Only aggregated values are printed. Requires `bcftools`.
+- The results folders of the workforce cohort still use the prefix `normal-cohort`, the name used when the
+  analyses were run; they were not renamed.
